@@ -81,5 +81,21 @@ stages:
     outs:
     - path: reports/drift_report.html
       hash: md5
-      md5: 57060f00c60c8ad0121b848b1fe6c5eb
+      md5: 218e66a00ff5b756e59c023e189674b0
       size: 4056413
+  register:
+    cmd: uv run python src/register_model.py
+    deps:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: dedfe1bd8eb0a6117593c67b38749b6d
+      size: 284229
+    - path: src/register_model.py
+      hash: md5
+      md5: 45ff5bdac96f9978ced9f348f572db16
+      size: 1060
+    outs:
+    - path: models/registered.txt
+      hash: md5
+      md5: 0153898a288cfc4f5442eeb5acfcc869
+      size: 91

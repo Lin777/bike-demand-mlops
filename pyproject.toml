@@ -12,6 +12,8 @@ dependencies = [
     "xgboost>=2.1.0",
     "pandas>=2.2.0",
     "numpy>=1.26.0",
+    "streamlit>=1.35.0",
+    "python-dotenv>=1.0.0",
 ]
 
 [tool.uv]

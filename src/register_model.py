@@ -29,3 +29,6 @@ client.transition_model_version_stage(
     stage="Production"
 )
 print(f"Modelo v{mv.version} promovido a Production")
+
+with open("models/registered.txt", "w") as f:
+    f.write(f"name=bike-demand-model\nversion={mv.version}\nrun_id={best_run_id}\nrmse={best_rmse:.4f}\n")

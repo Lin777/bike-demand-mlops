@@ -21,16 +21,13 @@ train:
 experiment:
 	uv run python src/experiment.py
 
-registry:
-	uv run python src/register_model.py
-
 evaluate:
 	uv run python src/evaluate.py
 
-# --- Evidently ---
-monitor:
-	uv run python src/monitor.py
-	start reports/drift_report.html
+# --- App ---
+app:
+	uv run streamlit run src/app.py
 
 # --- Demo completo ---
-demo: pipeline evaluate registry monitor
+demo: pipeline evaluate
+	start reports/drift_report.html

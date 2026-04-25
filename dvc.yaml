@@ -33,22 +33,11 @@ stages:
     outs:
       - reports/drift_report.html
 
-  gate:
-    cmd: uv run python src/gate.py
+  register:
+    cmd: uv run python src/register_model.py
     deps:
-      - src/gate.py
-      - data/processed/train.csv
-      - data/processed/production.csv
+      - src/register_model.py
       - models/best_model.pkl
     outs:
-      - data/processed/gate.ok
-
-  predict:
-    cmd: uv run python src/predict.py
-    deps:
-      - src/predict.py
-      - data/processed/production.csv
-      - data/processed/gate.ok
-      - models/best_model.pkl
-    outs:
-      - data/processed/predictions.csv
+      - models/registered.txt:
+          cache: false
