@@ -19,6 +19,7 @@ reports/*
 .dvc/cache/
 
 # MLflow
+mlflow.db
 mlruns/
 
 # Python

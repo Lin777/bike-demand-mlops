@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 import yaml
+from pathlib import Path
+
 
 params = yaml.safe_load(open("params.yaml"))
 feature_set = params["prepare"]["feature_set"]
@@ -58,6 +60,8 @@ test  = yr0.iloc[split:]
 yr1["temp_celsius"]  = yr1["temp_celsius"]  * 9 / 5 + 32
 yr1["atemp_celsius"] = yr1["atemp_celsius"] * 9 / 5 + 32
 production = yr1.copy()
+
+Path("data/processed").mkdir(parents=True, exist_ok=True)
 
 train.to_csv("data/processed/train.csv",      index=False)
 test.to_csv( "data/processed/test.csv",       index=False)
