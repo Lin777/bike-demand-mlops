@@ -1,0 +1,13 @@
+prepare:
+  feature_set: basic  # basic | temporal — cambiar esto refuerza el prepare stage en DVC
+
+random_forest:
+  n_estimators: 100
+  max_depth: 8
+  random_state: 42
+
+xgboost:
+  n_estimators: 100
+  max_depth: 6
+  learning_rate: 0.1
+  random_state: 42

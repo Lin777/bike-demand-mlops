@@ -1,0 +1,54 @@
+stages:
+  prepare:
+    cmd: uv run python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/hour.csv
+    params:
+      - prepare.feature_set
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/production.csv
+
+  train:
+    cmd: uv run python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - random_forest
+      - xgboost
+    outs:
+      - models/best_model.pkl
+      - reports/plots/
+
+  monitor:
+    cmd: uv run python src/monitor.py
+    deps:
+      - src/monitor.py
+      - data/processed/train.csv
+      - data/processed/production.csv
+    outs:
+      - reports/drift_report.html
+
+  gate:
+    cmd: uv run python src/gate.py
+    deps:
+      - src/gate.py
+      - data/processed/train.csv
+      - data/processed/production.csv
+      - models/best_model.pkl
+    outs:
+      - data/processed/gate.ok
+
+  predict:
+    cmd: uv run python src/predict.py
+    deps:
+      - src/predict.py
+      - data/processed/production.csv
+      - data/processed/gate.ok
+      - models/best_model.pkl
+    outs:
+      - data/processed/predictions.csv

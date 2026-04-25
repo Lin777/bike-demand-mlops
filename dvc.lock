@@ -1,0 +1,85 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python src/prepare.py
+    deps:
+    - path: data/raw/hour.csv
+      hash: md5
+      md5: d50bd5a6f55131e72a7bedc334e2fce1
+      size: 1156736
+    - path: src/prepare.py
+      hash: md5
+      md5: 3048ae86c0d1ac93ee0feafc91309dbd
+      size: 2699
+    params:
+      params.yaml:
+        prepare.feature_set: basic
+    outs:
+    - path: data/processed/production.csv
+      hash: md5
+      md5: fec195772646f75f0c068e0205edb22b
+      size: 30904
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ba280b92f30fccc5901f603d51dd40a0
+      size: 7107
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e6f3113162c273f2a1261256ff5e1fdb
+      size: 28079
+  train:
+    cmd: uv run python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ba280b92f30fccc5901f603d51dd40a0
+      size: 7107
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e6f3113162c273f2a1261256ff5e1fdb
+      size: 28079
+    - path: src/train.py
+      hash: md5
+      md5: fd878fa92c642c9f49db75200b206aec
+      size: 4962
+    params:
+      params.yaml:
+        random_forest:
+          n_estimators: 100
+          max_depth: 8
+          random_state: 42
+        xgboost:
+          n_estimators: 100
+          max_depth: 6
+          learning_rate: 0.1
+          random_state: 42
+    outs:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: dedfe1bd8eb0a6117593c67b38749b6d
+      size: 284229
+    - path: reports/plots/
+      hash: md5
+      md5: 2718d65ec8155953942ac7f78e06bd8c.dir
+      size: 237973
+      nfiles: 8
+  monitor:
+    cmd: uv run python src/monitor.py
+    deps:
+    - path: data/processed/production.csv
+      hash: md5
+      md5: fec195772646f75f0c068e0205edb22b
+      size: 30904
+    - path: data/processed/train.csv
+      hash: md5
+      md5: e6f3113162c273f2a1261256ff5e1fdb
+      size: 28079
+    - path: src/monitor.py
+      hash: md5
+      md5: 91a989bb81baac3dec130c78fc5e73a4
+      size: 1687
+    outs:
+    - path: reports/drift_report.html
+      hash: md5
+      md5: 7e26942559d319a465b0d899dc3dd08c
+      size: 4056413

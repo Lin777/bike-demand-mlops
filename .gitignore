@@ -1,0 +1,33 @@
+# Ignore all data by default
+data/*
+
+# BUT keep raw data for demo
+!data/raw/
+!data/raw/*.csv
+
+# Ignore processed data
+data/processed/
+
+# Models (generated)
+models/
+
+# Reports (generated outputs)
+reports/*
+!reports/drift_report.html   # opcional si quieres mostrarlo sin correr pipeline
+
+# DVC cache
+.dvc/cache/
+
+# MLflow
+mlruns/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual env
+.venv/
+
+# Env files
+.env
